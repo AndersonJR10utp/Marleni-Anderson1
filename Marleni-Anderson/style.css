@@ -1,0 +1,595 @@
+
+/* MARLENI Y ANDERSON */
+/* DISEÑO ROMÁNTICO DE SNOOPY */
+
+:root {
+    --crema: #fff8ed;
+    --rojo: #b52e48;
+    --granate: #682631;
+    --rosado: #f8cbd8;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: var(--crema);
+    background-image: radial-gradient(
+        #e6c9c4 1px,
+        transparent 1px
+    );
+    background-size: 20px 20px;
+    color: var(--granate);
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* PANTALLA DE CONTRASEÑA */
+
+#pantalla-acceso {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.snoopy-acceso {
+    width: 250px;
+    max-width: 80%;
+    border-radius: 20px;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+h1 {
+    font-size: 35px;
+    margin: 20px 0;
+    color: var(--granate);
+}
+
+p {
+    line-height: 1.6;
+}
+
+#form-acceso {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 25px;
+}
+
+#clave {
+    width: 100%;
+    padding: 16px;
+    border: 2px dashed var(--rojo);
+    border-radius: 15px;
+    background: white;
+    font-size: 22px;
+    letter-spacing: 4px;
+    text-align: center;
+    outline-color: var(--rojo);
+}
+
+button {
+    border: none;
+    background: var(--rojo);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 15px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--granate);
+    transform: scale(1.04);
+}
+
+#mensaje-error {
+    color: #d32f2f;
+    margin-top: 15px;
+}
+
+/* PÁGINA PRINCIPAL */
+
+#pagina-principal {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    padding: 30px 15px;
+    background: #fffdf7;
+    border-radius: 20px;
+    border: 2px dashed #e9b9c5;
+    box-shadow: 0 5px 15px #68263115;
+}
+
+.snoopy-portada {
+    width: 200px;
+    max-width: 80%;
+    border-radius: 15px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+/* TARJETAS ROMÁNTICAS */
+
+.tarjeta {
+    position: relative;
+    background: #fffdf7;
+    margin: 45px 0;
+    padding: 35px 18px;
+    border: 1px solid #e9dcd2;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #68263115;
+}
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 22px;
+    background: #f5b9cf;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(3deg);
+}
+
+/* CONTADOR DE TIEMPO */
+
+.contador {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contador div {
+    background: white;
+    padding: 12px 8px;
+    border-radius: 12px;
+    min-width: 75px;
+    border: 1px solid #ead0d6;
+    box-shadow: 0 3px 8px #00000012;
+}
+
+.contador span {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--rojo);
+}
+
+.contador p {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* FOTOGRAFÍAS DESLIZABLES */
+
+.carrusel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.carrusel button {
+    padding: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.marco-foto {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 450px;
+    padding: 12px;
+    padding-bottom: 35px;
+    background: white;
+    box-shadow: 0 5px 14px #00000020;
+    border-radius: 5px;
+}
+
+.marco-foto::before {
+    content: "♥";
+    position: absolute;
+    top: -18px;
+    right: -10px;
+    font-size: 40px;
+    color: #c52d48;
+    transform: rotate(15deg);
+    z-index: 1;
+}
+
+/* SNOOPY DECORANDO LAS FOTOGRAFÍAS */
+
+.marco-foto::after {
+    content: "";
+    position: absolute;
+    bottom: -25px;
+    right: -8px;
+    width: 85px;
+    height: 85px;
+    background-image: url("imagenes/snoopy-amor.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+#foto-actual {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #f8e2de;
+    touch-action: pan-y;
+}
+
+#descripcion-foto {
+    margin-top: 14px;
+    font-style: italic;
+}
+
+#indicadores {
+    margin: 25px 0 18px;
+    color: var(--rojo);
+    letter-spacing: 4px;
+}
+
+/* AGREGAR NUEVOS RECUERDOS */
+
+label[for="agregar-foto"] {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--rosado);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+label[for="agregar-foto"]:hover {
+    background: #f1acc2;
+}
+
+#agregar-foto {
+    display: none;
+}
+
+/* NOTAS ROMÁNTICAS */
+
+.nota {
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 400px;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    box-shadow: 3px 5px 10px #00000018;
+}
+
+.amarilla {
+    background: #fff0a6;
+    transform: rotate(-3deg);
+}
+
+.rosada {
+    background: #f8c5d8;
+    transform: rotate(2deg);
+}
+
+.naranja {
+    background: #ffd4ad;
+    transform: rotate(-2deg);
+}
+
+/* CARTA DE AMOR */
+
+#carta {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff1f4;
+    border: 2px dashed #df9aab;
+    border-radius: 15px;
+    font-size: 19px;
+    font-style: italic;
+    animation: aparecer 0.6s ease;
+}
+
+/* REPRODUCTOR DE MÚSICA */
+
+audio {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 15px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    padding: 30px 10px;
+    border-top: 2px dashed #e4bdc7;
+    font-style: italic;
+}
+
+footer button {
+    margin-top: 20px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    #pagina-principal {
+        padding: 12px;
+    }
+
+    .contador {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contador div {
+        min-width: 0;
+    }
+
+    .tarjeta {
+        padding: 25px 12px;
+    }
+
+    .snoopy-acceso {
+        width: 200px;
+    }
+
+    .nota {
+        font-size: 16px;
+    }
+
+    .marco-foto::after {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* NUEVO DISEÑO TIERNO Y MODERNO */
+
+body {
+    background: radial-gradient(
+        circle at 15% 20%, #ffe0ed,
+        transparent 40%
+    ), radial-gradient(
+        circle at 85% 80%, #e9dcff,
+        transparent 40%
+    ), #fff5f9;
+}
+
+#pantalla-acceso {
+    position: relative;
+    min-height: 0;
+    width: min(92%, 460px);
+    margin: 8vh auto;
+    padding: 45px 25px;
+    background: #ffffffb3;
+    backdrop-filter: blur(20px);
+    border: 2px solid #ffffff;
+    border-radius: 35px;
+    box-shadow: 0 15px 60px #d78aaf40;
+}
+
+#pantalla-acceso::before,
+#pantalla-acceso::after {
+    content: "♡";
+    position: absolute;
+    font-size: 50px;
+    color: #e58aad;
+    pointer-events: none;
+    animation: flotar 4s infinite ease-in-out;
+}
+
+#pantalla-acceso::before {
+    top: 12px;
+    left: 20px;
+}
+
+#pantalla-acceso::after {
+    bottom: 12px;
+    right: 20px;
+}
+
+h1 {
+    color: #9b4268;
+    text-shadow: 0 3px 15px #edb6ce70;
+}
+
+.snoopy-acceso {
+    width: 210px;
+    border-radius: 25px;
+    mix-blend-mode: multiply;
+}
+
+#clave {
+    background: #fff5fa;
+    border: 1px solid #e5b1c8;
+    border-radius: 25px;
+    letter-spacing: 3px;
+    box-shadow: 0 0 15px #efb9d140;
+}
+
+#clave::placeholder {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+button {
+    background: linear-gradient(
+        135deg, #d984aa, #a94475
+    );
+    border-radius: 25px;
+    box-shadow: 0 5px 20px #cd77a54d;
+}
+
+.tarjeta, header {
+    background: #ffffffb3;
+    border-radius: 28px;
+    border: 1px solid white;
+    box-shadow: 0 10px 30px #cb8da525;
+}
+
+.contador div {
+    background: linear-gradient(
+        145deg, #ffffff, #ffe5f1
+    );
+    border-radius: 18px;
+}
+
+.contador span {
+    color: #b84c7a;
+    font-family: monospace;
+}
+/* FONDO ROMÁNTICO PERSONALIZADO */
+
+body {
+    background-image:
+        linear-gradient(
+            rgba(255, 220, 235, 0.25),
+            rgba(230, 210, 255, 0.25)
+        ),
+        url("imagenes/fondo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* TARJETA ROMÁNTICA EFECTO CRISTAL */
+
+#pantalla-acceso {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 35px;
+    box-shadow: 0 15px 60px rgba(184, 76, 122, 0.35);
+}
+/* COLLAGE COMPLETO SIN RECORTES */
+
+body:has(#pantalla-acceso:not([hidden])) {
+    background: linear-gradient(
+        135deg, #ffe0ed, #eee0ff
+    );
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+body:has(#pantalla-acceso:not([hidden]))::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 90vh;
+    background: url("imagenes/fondo.jpg")
+        center / contain no-repeat;
+}
+
+#pantalla-acceso {
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: min(95%, 460px);
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 700px) {
+    body:has(#pantalla-acceso:not([hidden])) {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(#pantalla-acceso:not([hidden]))::before {
+        height: auto;
+        aspect-ratio: 768 / 1376;
+    }
+}
+/* FONDO COMPLETO DE NUESTROS RECUERDOS */
+
+body:has(#pantalla-acceso:not([hidden])) {
+    background: url("imagenes/fondo.jpg");
+    background-size: auto 100vh;
+    background-repeat: repeat;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+body:has(#pantalla-acceso:not([hidden]))::before {
+    display: none;
+}
+
+#pantalla-acceso {
+    margin: auto;
+    background: rgba(255, 245, 250, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 35px;
+    box-shadow: 0 0 40px #ff9fc5;
+}

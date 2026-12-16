@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marleni & Anderson ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE CONTRASEÑA -->
+    <section id="pantalla-acceso">
+        <img src="imagenes/snoopy-corazon.jpg"
+             class="snoopy-acceso"
+             alt="Snoopy con un corazón">
+
+        <h1>Nuestro pequeño universo</h1>
+        <p>Solo tú y yo ❤️</p>
+
+        <form id="form-acceso">
+            <input type="password"
+                   id="clave"
+                   placeholder="Nuestra fecha secreta"
+                   inputmode="numeric"
+                   maxlength="8"
+                   required>
+
+            <button type="submit">
+                🔒 Desbloquear nuestro amor
+            </button>
+        </form>
+
+        <p id="mensaje-error"></p>
+    </section>
+
+    <!-- PÁGINA PRINCIPAL -->
+    <main id="pagina-principal" hidden>
+
+        <header>
+            <img src="imagenes/snoopy-amor.jpg"
+                 class="snoopy-portada"
+                 alt="Snoopy enamorado">
+
+            <p>Desde el 09 de febrero de 2024</p>
+            <h1>Marleni & Anderson</h1>
+            <p>Mi lugar favorito siempre será contigo.</p>
+        </header>
+
+        <!-- CONTADOR DE NUESTRA RELACIÓN -->
+        <section class="tarjeta">
+
+            <h2>Nuestro tiempo juntos ❤️</h2>
+
+            <div class="contador">
+                <div>
+                    <span id="anios">0</span>
+                    <p>Años</p>
+                </div>
+
+                <div>
+                    <span id="meses">0</span>
+                    <p>Meses</p>
+                </div>
+
+                <div>
+                    <span id="dias">0</span>
+                    <p>Días</p>
+                </div>
+
+                <div>
+                    <span id="horas">0</span>
+                    <p>Horas</p>
+                </div>
+
+                <div>
+                    <span id="minutos">0</span>
+                    <p>Minutos</p>
+                </div>
+
+                <div>
+                    <span id="segundos">0</span>
+                    <p>Segundos</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FOTOS DESLIZABLES -->
+        <section class="tarjeta">
+
+            <h2>Nuestros recuerdos 📸</h2>
+
+            <div class="carrusel">
+
+                <button id="anterior">❮</button>
+
+                <div class="marco-foto">
+
+                    <img id="foto-actual"
+                         src="imagenes/foto1.jpg"
+                         alt="Nuestro recuerdo">
+
+                    <p id="descripcion-foto">
+                        Momentos inolvidables contigo.
+                    </p>
+
+                </div>
+
+                <button id="siguiente">❯</button>
+
+            </div>
+
+            <p id="indicadores"></p>
+
+            <label for="agregar-foto">
+                ❤️ Agregar recuerdos
+            </label>
+
+            <input type="file"
+                   id="agregar-foto"
+                   accept="image/*"
+                   multiple>
+
+        </section>
+
+        <!-- NOTAS ROMÁNTICAS -->
+        <section class="tarjeta">
+
+            <h2>Detallitos que amo de ti 💌</h2>
+
+            <div class="nota amarilla">
+                Tu sonrisa y lo feliz que me haces.
+            </div>
+
+            <div class="nota rosada">
+                La tranquilidad que encuentro contigo.
+            </div>
+
+            <div class="nota naranja">
+                Todos los momentos que vivimos juntos.
+            </div>
+
+        </section>
+
+        <!-- CARTA DE AMOR -->
+        <section class="tarjeta">
+
+            <h2>Una carta para ti 💌</h2>
+
+            <button id="abrir-carta">
+                Abrir mi carta
+            </button>
+
+            <div id="carta" hidden>
+                <p>
+                    Gracias por formar parte de mi vida.
+                    Quiero seguir creando recuerdos contigo,
+                    hoy, mañana y siempre.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- NUESTRA MÚSICA -->
+        <section class="tarjeta">
+
+            <h2>Nuestra canción 🎵</h2>
+
+            <audio controls loop>
+                <source src="musica/cancion.mp3"
+                        type="audio/mpeg">
+            </audio>
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+
+            <p>Marleni & Anderson ♡</p>
+            <p>09.02.2024 — Por siempre juntos</p>
+
+            <button id="cerrar-sesion">
+                Cerrar sesión
+            </button>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
